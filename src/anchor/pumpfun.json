@@ -1,0 +1,522 @@
+{
+  "version": "0.1.0",
+  "name": "pumpfun",
+  "constants": [
+    {
+      "name": "CREATE_TOKEN_POOL_SEED",
+      "type": "bytes",
+      "value": "[99, 114, 101, 97, 116, 101, 95, 116, 111, 107, 101, 110, 95, 112, 111, 111, 108]"
+    },
+    {
+      "name": "GLOBAL_CONFIG_SEED",
+      "type": "bytes",
+      "value": "[105, 110, 105, 116, 105, 97, 108, 105, 122, 101]"
+    },
+    {
+      "name": "POOL_NATIVE_ACCOUNT_SEED",
+      "type": "bytes",
+      "value": "[112, 111, 111, 108, 95, 110, 97, 116, 105, 118, 101, 95, 97, 99, 99, 111, 117, 110, 116, 95, 115, 101, 101, 100]"
+    },
+    {
+      "name": "PUMP_POOL_SEED",
+      "type": "bytes",
+      "value": "[112, 111, 111, 108]"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "changeAdmin",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "vaultFeeInfo",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "admin",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "changeSettings",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "vaultFeeInfo",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "vault",
+          "type": "publicKey"
+        },
+        {
+          "name": "dev",
+          "type": "publicKey"
+        },
+        {
+          "name": "fee",
+          "type": "u16"
+        },
+        {
+          "name": "devFee",
+          "type": "u16"
+        },
+        {
+          "name": "launchSolThreshold",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "vaultFeeInfo",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "vault",
+          "type": "publicKey"
+        },
+        {
+          "name": "dev",
+          "type": "publicKey"
+        },
+        {
+          "name": "fee",
+          "type": "u16"
+        },
+        {
+          "name": "devFee",
+          "type": "u16"
+        },
+        {
+          "name": "launchSolThreshold",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "createTokenPool",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "metadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "poolNativeAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "splTokenMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vaultFeeInfo",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "publicKey"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "name": "uri",
+          "type": "string"
+        },
+        {
+          "name": "tokenAmount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "swapExactSolsForTokens",
+      "accounts": [
+        {
+          "name": "trader",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "The account doing the swap"
+          ]
+        },
+        {
+          "name": "splTokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "pool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "vaultFeeInfo",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "dev",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "poolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "poolNativeAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "traderTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "The account paying for all rents"
+          ]
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Solana ecosystem accounts"
+          ]
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "inputAmount",
+          "type": "u64"
+        },
+        {
+          "name": "minOutputAmount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "swapExactTokensForSols",
+      "accounts": [
+        {
+          "name": "trader",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "The account doing the swap"
+          ]
+        },
+        {
+          "name": "splTokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "pool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "vaultFeeInfo",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "dev",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "poolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "poolNativeAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "traderTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "The account paying for all rents"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Solana ecosystem accounts"
+          ]
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "inputAmount",
+          "type": "u64"
+        },
+        {
+          "name": "minOutputAmount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "PumpPool",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "docs": [
+              "The primary key of the AMM"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "admin",
+            "docs": [
+              "Account that has admin authority over the AMM"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "solAmount",
+            "docs": [
+              "The LP fee taken on each trade, in basis points"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "splTokenMintBump",
+            "type": "u8"
+          },
+          {
+            "name": "poolNativeAccountBump",
+            "type": "u8"
+          },
+          {
+            "name": "poolNativeAccount",
+            "type": "publicKey"
+          },
+          {
+            "name": "splTokenMint",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultFeeInfo",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "publicKey"
+          },
+          {
+            "name": "dev",
+            "type": "publicKey"
+          },
+          {
+            "name": "admin",
+            "type": "publicKey"
+          },
+          {
+            "name": "fee",
+            "type": "u16"
+          },
+          {
+            "name": "devFee",
+            "type": "u16"
+          },
+          {
+            "name": "launchSolThreshold",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidFee",
+      "msg": "Invalid fee value"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidMint",
+      "msg": "Invalid mint for the pool"
+    },
+    {
+      "code": 6002,
+      "name": "DepositTooSmall",
+      "msg": "Depositing too little liquidity"
+    },
+    {
+      "code": 6003,
+      "name": "OutputTooSmall",
+      "msg": "Output is below the minimum expected"
+    },
+    {
+      "code": 6004,
+      "name": "InvariantViolated",
+      "msg": "Invariant does not hold"
+    }
+  ]
+}
